@@ -16,10 +16,31 @@ async function main() {
 	if (!gl) {
 		alert('Your browser does not support WebGL');
 	}
-	gl.clearColor(0.75, 0.85, 0.8, 1.0);
+	// Set initial background color
+	setBackgroundColor(gl, false);
 	gl.enable(gl.DEPTH_TEST); 
 	gl.depthFunc(gl.LEQUAL); 
 	gl.enable(gl.CULL_FACE);
+
+	// Initialize theme toggle
+	const themeToggle = document.getElementById('theme-toggle');
+	let isDarkTheme = false;
+
+	themeToggle.addEventListener('click', () => {
+		isDarkTheme = !isDarkTheme;
+		document.body.classList.toggle('dark-theme');
+		themeToggle.textContent = isDarkTheme ? 'Light Theme' : 'Dark Theme';
+		setBackgroundColor(gl, isDarkTheme);
+	});
+
+	// Function to set WebGL background color based on theme
+	function setBackgroundColor(gl, isDark) {
+		if (isDark) {
+			gl.clearColor(0.17, 0.17, 0.17, 1.0); // Dark grey for dark theme
+		} else {
+			gl.clearColor(0.75, 0.85, 0.8, 1.0); // Original light blue-grey
+		}
+	}
 
 	window.addEventListener("keydown", keyDown);
 	function keyDown() {

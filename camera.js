@@ -14,7 +14,7 @@ class Camera {
 
         this.rotationSpeed = 0.003;
         this.zoomSpeedFactor = 0.1;
-        this.minZoomDistance = 5.0;
+        this.minZoomDistance = 7.0;
         this.maxZoomDistance = 20.0;
         this.boardCenter = [0, 0, 0];
 
